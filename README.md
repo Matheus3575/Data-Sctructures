@@ -1,5 +1,7 @@
 ## Compilação e execução
 
+Observação: "\" ao final de cada linha é quebra de linha.
+
 ### Para compilar o projeto a partir da pasta raiz:
 
 make clean\
