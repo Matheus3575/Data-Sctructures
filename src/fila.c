@@ -154,21 +154,22 @@ bool cancelarReserva(Fila *fila, int matricula){
     return false;
 }
 
-//Mostra a fila na tela
-void imprimirFila(const Fila *fila){
-    if(filaVazia(fila)){
-        printf("Fila vazia.\n");
+//Mostra os estudantes da fila na ordem FIFO
+void imprimirFila(const Fila *fila, int codigoAtividade) {
+    if (fila == NULL || filaVazia(fila)) {
+        printf("ESPERA %d 0\n", codigoAtividade);
         return;
     }
 
     NoFila *atual = fila->inicio;
 
-    printf("\nInicio -> ");
-    while(atual != NULL){
-        printf("Matricula: %d - Nome: %s\n", atual->matricula, atual->nome);
+    printf("ESPERA %d %d", codigoAtividade, fila->tamanho);
+
+    while (atual != NULL) {
+        printf(" %d", atual->matricula);
         atual = atual->prox;
     }
-    printf("<- Fim");
+    printf("\n");
 }
 
 //Libera a memória da fila

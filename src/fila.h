@@ -35,7 +35,7 @@ bool consultarPrimeiro(const Fila *fila, int *matricula, char *nome);
 
 bool cancelarReserva(Fila *fila, int matricula);
 
-void imprimirFila(const Fila *fila);
+void imprimirFila(const Fila *fila, int codigoAtividade);
 
 void destruirFila(Fila *fila);
 

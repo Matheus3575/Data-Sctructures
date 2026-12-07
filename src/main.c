@@ -19,6 +19,8 @@ typedef enum {
     CMD_RELATORIO,
     CMD_INSCREVER,
     CMD_INSCRITOS,
+    CMD_ESPERAR,
+    CMD_AUMENTAR,
     CMD_CANCELAR,
     CMD_HISTORICO,
     CMD_INVALIDO
@@ -64,6 +66,8 @@ static Comando identificarComando(const char* comando) {
 
     if (strcmp(comando, "INSCREVER") == 0) return CMD_INSCREVER;
     if (strcmp(comando, "INSCRITOS") == 0) return CMD_INSCRITOS;
+    if (strcmp(comando, "ESPERA") == 0) return CMD_ESPERAR;
+    if (strcmp(comando, "AUMENTAR") == 0) return CMD_AUMENTAR;
     if (strcmp(comando, "CANCELAR") == 0) return CMD_CANCELAR;
     if (strcmp(comando, "HISTORICO") == 0) return CMD_HISTORICO;
 
@@ -449,6 +453,76 @@ static void processarInscritos(ABB* arvore) {
     imprimirInscritos(atividade);
 }
 
+/* Processa o comando ESPERAR */
+static void processarEsperar(ABB* arvore) {
+
+    int codigo;
+
+    char* strCodigo = strtok(NULL, " \t");
+    char* extra = strtok(NULL, " \t");
+
+    if (!lerIntValido(strCodigo, &codigo) || extra != NULL) {
+        printf("ERRO PARAMETROS\n");
+        return;
+    }
+
+    Atividade* atividade = buscarAtividade(arvore, codigo);
+
+    if (atividade == NULL) {
+        printf("ERRO ATIVIDADE_INEXISTENTE\n");
+        return;
+    }
+
+    imprimirFila(atividade->espera, codigo);
+}
+
+/* Processa o comando AUMENTAR */
+static void processarAumentar(ABB* arvore, Historico* historico) {
+
+    int codigo;
+    int d;
+
+    char* strCodigo = strtok(NULL, " \t");
+    char* strD = strtok(NULL, " \t");
+    char* extra = strtok(NULL, " \t");
+
+    if (!lerIntValido(strCodigo, &codigo) ||
+        !lerIntValido(strD, &d) ||
+        extra != NULL) {
+
+        printf("ERRO PARAMETROS\n");
+        return;
+    }
+
+    Atividade* atividade = buscarAtividade(arvore, codigo);
+
+    if (atividade == NULL) {
+        printf("ERRO ATIVIDADE_INEXISTENTE\n");
+        return;
+    }
+
+    int* matriculas = malloc((size_t)d * sizeof(int));
+
+    if (matriculas == NULL) {
+        return;
+    }
+
+    int k = aumentarCapacidade(atividade, historico, d, matriculas);
+
+    if (k < 0) {
+        free(matriculas);
+        return;
+    }
+
+    printf("OK AUMENTAR %d %d %d\n",
+        atividade->codigo, atividade->capacidade, k);
+
+    for (int i = 0; i < k; i++) {
+        printf("PROMOVIDO %d %d\n", atividade->codigo, matriculas[i]);
+    }
+
+    free(matriculas);
+}
 
 /* Processa o comando CANCELAR */
 static void processarCancelar(ABB* arvore, Historico* historico) {
@@ -553,6 +627,14 @@ int main(void) {
 
         case CMD_INSCRITOS:
             processarInscritos(arvore);
+            break;
+
+        case CMD_ESPERAR:
+            processarEsperar(arvore);
+            break;
+
+        case CMD_AUMENTAR:
+            processarAumentar(arvore, &historico);
             break;
 
         case CMD_CANCELAR:
