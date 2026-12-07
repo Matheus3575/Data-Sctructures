@@ -5,17 +5,17 @@
     {
       "nome": "Matheus Coelho Batista",
       "matricula": "1728095",
-      "participacao_percentual": 33
+      "participacao_percentual": 33.33
     },
     {
       "nome": "Emilly de Sousa Costa Lima Assunção",
       "matricula": "1798211",
-      "participacao_percentual": 33
+      "participacao_percentual": 33.33
     },
     {
       "nome": "Pedro Lucas da Silva Rodrigues",
       "matricula": "1798373",
-      "participacao_percentual": 34
+      "participacao_percentual": 33.33
     }
   ],
   "linguagem": "C11",
